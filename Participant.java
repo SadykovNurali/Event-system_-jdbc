@@ -1,3 +1,5 @@
+package com.example;
+
 public class Participant extends Person {
     private int age;
 
@@ -16,12 +18,12 @@ public class Participant extends Person {
 
     @Override
     public String getRole() {
-        return "Participant";
+        return "com.example.Participant";
     }
 
     @Override
     public String toString() {
-        return "Participant{name='" + getName() +
+        return "com.example.Participant{name='" + getName() +
                 "', age=" + age + "}";
     }
 }

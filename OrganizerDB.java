@@ -1,3 +1,5 @@
+package com.example;
+
 import java.sql.*;
 
 public class OrganizerDB {
@@ -18,7 +20,7 @@ public class OrganizerDB {
         }
     }
 
-    // READ (all organizers)
+    // READ
     public void getAllOrganizers() {
         String sql = "SELECT * FROM organizers";
 
@@ -39,7 +41,6 @@ public class OrganizerDB {
         }
     }
 
-    // UPDATE
     public void updateOrganizerPhone(int id, String newPhone) {
         String sql = "UPDATE organizers SET phone = ? WHERE id = ?";
 
@@ -55,7 +56,6 @@ public class OrganizerDB {
         }
     }
 
-    // DELETE
     public void deleteOrganizer(int id) {
         String sql = "DELETE FROM organizers WHERE id = ?";
 

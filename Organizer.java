@@ -1,5 +1,9 @@
+package com.example;
+
 public class Organizer extends Person {
     private String phone;
+
+    public Organizer() { super(""); }
 
     public Organizer(String name, String phone) {
         super(name);
@@ -16,12 +20,12 @@ public class Organizer extends Person {
 
     @Override
     public String getRole() {
-        return "Organizer";
+        return "com.example.Organizer";
     }
 
     @Override
     public String toString() {
-        return "Organizer{name='" + getName() +
+        return "com.example.Organizer{name='" + getName() +
                 "', phone='" + phone + "'}";
     }
 }
