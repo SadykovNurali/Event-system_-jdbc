@@ -1,3 +1,5 @@
+package com.example;
+
 public abstract class Person {
     private String name;
 

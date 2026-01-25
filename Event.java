@@ -1,11 +1,16 @@
+package com.example;
+
 import java.time.LocalDate;
 import java.util.Objects;
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 public class Event {
-
     private String name;
+    @JsonFormat(pattern = "yyyy-MM-dd") //
     private LocalDate date;
     private Organizer organizer;
+
+    public Event() {}
 
     public Event(String name, LocalDate date, Organizer organizer) {
         this.name = name;
@@ -13,7 +18,6 @@ public class Event {
         this.organizer = organizer;
     }
 
-    // ✅ ВОТ ЭТОГО МЕТОДА НЕ ХВАТАЛО
     public String getName() {
         return name;
     }
@@ -28,7 +32,7 @@ public class Event {
 
     @Override
     public String toString() {
-        return "Event{name='" + name +
+        return "com.example.Event{name='" + name +
                 "', date=" + date +
                 ", organizer=" + organizer.getName() + "}";
     }

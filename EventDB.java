@@ -1,45 +1,40 @@
+package com.example;
+
+import org.springframework.stereotype.Repository;
 import java.sql.*;
-import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
+@Repository
 public class EventDB {
-// crud
-    // CREATE
-    public void addEvent(String name, LocalDate date, int organizerId) {
-        String sql = "INSERT INTO events (name, date, organizer_id) VALUES (?, ?, ?)";
 
-        try (Connection c = DatabaseConnection.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
-
-            ps.setString(1, name);
-            ps.setDate(2, Date.valueOf(date));
-            ps.setInt(3, organizerId);
-            ps.executeUpdate();
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
-    // read
-    public void showEvents() {
-        String sql =
-                "SELECT e.name, e.date, o.name AS organizer " +
-                        "FROM events e JOIN organizers o ON e.organizer_id = o.id";
+    public List<Event> findAll() {
+        List<Event> events = new ArrayList<>();
+        String sql = "SELECT e.name AS event_name, e.date, o.name AS org_name, o.phone AS org_phone " +
+                "FROM events e LEFT JOIN organizers o ON e.organizer_id = o.id";
 
         try (Connection c = DatabaseConnection.getConnection();
              Statement st = c.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
 
             while (rs.next()) {
-                System.out.println(
-                        rs.getString("name") + " | " +
-                                rs.getDate("date").toLocalDate() + " | " + // optional
-                                rs.getString("organizer")
-                );
-            }
+                String organizerName = rs.getString("org_name");
+                String organizerPhone = rs.getString("org_phone");
 
+                Organizer org = new Organizer(
+                        organizerName != null ? organizerName : "Unknown",
+                        organizerPhone != null ? organizerPhone : "No Phone"
+                );
+
+                events.add(new Event(
+                        rs.getString("event_name"),
+                        rs.getDate("date").toLocalDate(),
+                        org
+                ));
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
+        return events;
     }
 }
